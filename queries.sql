@@ -1,0 +1,50 @@
+-- USERS TABLE --
+
+CREATE TABLE users (
+user_id INT AUTO_INCREMENT PRIMARY KEY,
+user_name VARCHAR(100) NOT NULL,
+user_email VARCHAR(100) NOT NULL,
+user_role VARCHAR(20) NOT NULL,
+created_at TIMESTAMP DEFAUT CURRENT_TIMESTAMP,
+updated_at TIMESTAMP DEFAUT CURRENT_TIMESTAMP,
+created_by INT NOT NULL,
+updated_by INT NOT NULL
+);
+
+
+-- PROJECTS TABLE --
+
+CREATE TABLE projects(
+project_id INT AUTO_INCREMENT PRIMARY KEY,
+project_name VARCHAR(100) NOT NULL,
+project_description VARCHAR(100) NOT NULL,
+created_at TIMESTAMP DEFAUT CURRENT_TIMESTAMP,
+updated_at TIMESTAMP DEFAUT CURRENT_TIMESTAMP,
+created_by INT NOT NULL,
+updated_by INT NOT NULL
+);
+
+-- TIME SHEET TABLE --
+
+CREATE TABLE timesheet(
+id INT AUTO_INCREMENT PRIMARY KEY,
+user_id INT NOT NULL,
+project_id INT NOT NULL,
+timesheet_hours DECIMAL(5,2) NOT NULL,
+timesheet_description VARCHAR(200) NOT NULL,
+timesheet_status ENUM('PENDING', 'APPROVED') DEFAULT 'PENDING'
+is_deleted BOOLEAN DEFAUT FALSE,
+created_at TIMESTAMP DEFAUT CURRENT_TIMESTAMP,
+updated_at TIMESTAMP DEFAUT CURRENT_TIMESTAMP,
+created_by INT NOT NULL,
+updated_by INT NOT NULL,
+
+-- FOREIGN KEY CONSTRAINTS
+CONSTRAINT fk_timesheet_user
+FOREIGN KEY (user_id)
+REFERENCES users(user_id),
+
+CONSTRAINT fk_timesheet_project
+FOREIGN KEY (project_id)
+REFERENCES projects(project_id),
+);

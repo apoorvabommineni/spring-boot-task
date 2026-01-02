@@ -1,0 +1,149 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Timesheet API",
+    "version": "1.0.0",
+    "description": "Timesheet module APIs"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api"
+    }
+  ],
+  "paths": {
+    "/timesheets": {
+      "post": {
+        "summary": "Create timesheet",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Timesheet"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Timesheet created"
+          }
+        }
+      },
+      "get": {
+        "summary": "Get all timesheets",
+        "responses": {
+          "200": {
+            "description": "List of timesheets"
+          }
+        }
+      }
+    },
+
+    "/timesheets/{id}": {
+      "get": {
+        "summary": "Get timesheet by ID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Timesheet details"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update timesheet",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Timesheet"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Timesheet updated"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete timesheet (soft delete)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Timesheet deleted"
+          }
+        }
+      }
+    },
+
+    "/timesheets/{id}/approve": {
+      "post": {
+        "summary": "Approve timesheet",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Timesheet approved"
+          }
+        }
+      }
+    },
+
+    "/timesheets/report": {
+      "get": {
+        "summary": "Get timesheet report",
+        "responses": {
+          "200": {
+            "description": "Timesheet report"
+          }
+        }
+      }
+    }
+  },
+
+  "components": {
+    "schemas": {
+      "Timesheet": {
+        "type": "object",
+        "properties": {
+          "user_id": { "type": "integer" },
+          "project_id": { "type": "integer" },
+          "work_date": { "type": "string", "format": "date" },
+          "hours": { "type": "number" },
+          "description": { "type": "string" }
+        }
+      }
+    }
+  }
+}
